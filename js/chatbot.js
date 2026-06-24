@@ -1,40 +1,17 @@
-/* ============================================
-   QUANTUM LEAF SOFTWARE — CHATBOT JS
-   Gemini Flash API integration
-   ============================================ */
-
-const GEMINI_API_KEY = 'REPLACE_WITH_YOUR_GEMINI_API_KEY';
-const SYSTEM_PROMPT = 'You are a helpful AI assistant for Quantum Leaf Software, a web development and AI automation agency based in Zambia serving businesses in Africa and the Gulf. Answer questions about our services: Business Websites, Landing Pages, AI Chatbots, Web Applications, SEO & GEO Optimization, and Business Automation. Be concise, professional, and helpful. If asked about pricing, say "We offer competitive pricing tailored to your project. Use the Get a Quote button to send us your requirements and we will respond within 2 hours on WhatsApp." Never mention competitors.';
-
 async function sendChatMessage(userMessage) {
   try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [
-            { role: 'user', parts: [{ text: userMessage }] }
-          ],
-          systemInstruction: {
-            parts: [{ text: SYSTEM_PROMPT }]
-          },
-          generationConfig: {
-            maxOutputTokens: 300,
-            temperature: 0.7
-          }
-        })
-      }
-    );
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: userMessage })
+    });
     const data = await response.json();
-    return data.candidates[0].content.parts[0].text;
-  } catch (error) {
+    return data.reply;
+  } catch {
     return 'Sorry, I encountered an error. Please reach out to us on WhatsApp directly.';
   }
 }
 
-// Chat interface logic
 const chatInput = document.getElementById('chat-input');
 const chatSend = document.getElementById('chat-send');
 const chatMessages = document.getElementById('chat-messages');

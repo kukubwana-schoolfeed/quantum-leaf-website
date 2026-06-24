@@ -1,0 +1,9 @@
+﻿{
+  "mcpServers": {
+    "magic": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@21st-dev/magic@0.1.0"],
+      "env": { "API_KEY": "e56cf54b4ab01682173390758a894b87bc9cb1e07927b04d992d09215741d393" }
+    }
+  }
+}

@@ -22,8 +22,9 @@
   <!-- Navigation -->
   <nav class="nav">
     <div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
-      <a href="index.html" class="nav-logo">
-        <img src="assets/images/logo.png" alt="Quantum Leaf Software">
+      <a href="index.html" class="nav-logo" id="navLogo">
+        <svg viewBox="0 0 200 240" class="leaf-mark-sm"><path fill="none" stroke="var(--accent)" stroke-width="6" d="M100,20 C150,40 180,100 150,160 C130,200 100,220 100,220 C100,220 70,200 50,160 C20,100 50,40 100,20 Z"/></svg>
+        <canvas id="logoCanvas"></canvas>
       </a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
@@ -143,7 +144,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/images/logo.png" alt="Quantum Leaf Software">
+          <div class="wordmark"><svg viewBox="0 0 200 240"><path fill="none" stroke="var(--accent)" stroke-width="6" d="M100,20 C150,40 180,100 150,160 C130,200 100,220 100,220 C100,220 70,200 50,160 C20,100 50,40 100,20 Z"/></svg>Quantum Leaf</div>
           <p>AI-powered software agency building digital systems that generate results for businesses across Africa and the Gulf.</p>
           <div class="footer-social">
             <a href="https://wa.me/260978778123" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
@@ -232,7 +233,10 @@
     </div>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/global.js"></script>
+  <script src="js/gsap-enhance.js"></script>
   <script src="js/portfolio.js"></script>
 </body>
 </html>

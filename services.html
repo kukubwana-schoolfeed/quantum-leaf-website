@@ -22,13 +22,13 @@
   <!-- Navigation -->
   <nav class="nav">
     <div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
-      <a href="index.html" class="nav-logo">
-        <img src="assets/images/logo.png" alt="Quantum Leaf Software">
+      <a href="index.html" class="nav-logo" id="navLogo">
+        <svg viewBox="0 0 200 240" class="leaf-mark-sm"><path fill="none" stroke="var(--accent)" stroke-width="6" d="M100,20 C150,40 180,100 150,160 C130,200 100,220 100,220 C100,220 70,200 50,160 C20,100 50,40 100,20 Z"/></svg>
+        <canvas id="logoCanvas"></canvas>
       </a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="services.html">Services</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -44,7 +44,6 @@
     <button class="nav-mobile-close btn btn-outline btn-sm" style="position:absolute;top:24px;right:24px;">✕</button>
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
-    <a href="portfolio.html">Portfolio</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <button class="btn btn-primary" data-modal="quote">Get a Free Quote</button>
@@ -78,17 +77,13 @@
             <button class="btn btn-primary" data-modal="quote">Get a Quote</button>
           </div>
           <div class="service-demo reveal-right">
-            <div class="demo-browser" id="demo-website">
-              <div class="demo-browser-bar">
-                <div class="demo-dots"><span></span><span></span><span></span></div>
-                <div class="demo-url">quantumleafsoftwarezm.com</div>
-              </div>
-              <div class="demo-browser-body">
-                <div class="demo-site-nav"></div>
-                <div class="demo-site-hero"></div>
-                <div class="demo-site-section"></div>
-                <div class="demo-site-section demo-site-section-sm"></div>
-                <div class="demo-site-footer"></div>
+            <div class="device-frame glow-card" id="demo1">
+              <div class="device-bar"><span></span><span></span><span></span></div>
+              <div class="build-stage">
+                <div class="build-block build-nav"></div>
+                <div class="build-block build-hero"></div>
+                <div class="build-block build-section"></div>
+                <div class="build-block build-footer"></div>
               </div>
             </div>
           </div>
@@ -97,7 +92,7 @@
     </section>
 
     <!-- Service 2: Landing Pages -->
-    <section class="service-detail section" style="background:var(--gradient-section);" id="landing">
+    <section class="service-detail section section-alt" id="landing">
       <div class="container">
         <div class="service-row service-row-reverse">
           <div class="service-text reveal-right">
@@ -113,13 +108,12 @@
             <button class="btn btn-primary" data-modal="quote">Get a Quote</button>
           </div>
           <div class="service-demo reveal-left">
-            <div class="demo-phone" id="demo-landing">
-              <div class="demo-phone-notch"></div>
-              <div class="demo-phone-body">
-                <div class="demo-landing-hero"></div>
-                <div class="demo-landing-cta"></div>
-                <div class="demo-landing-features"></div>
-                <div class="demo-landing-cta demo-landing-cta-2"></div>
+            <div class="phone-frame glow-card" id="demo2">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-line phone-line-lg"></div>
+                <div class="phone-line phone-line-sm"></div>
+                <div class="phone-cta-pulse">Get Started</div>
               </div>
             </div>
           </div>
@@ -134,7 +128,7 @@
           <div class="service-text reveal-left">
             <span class="eyebrow">03</span>
             <h2 class="section-title">AI Chatbots</h2>
-            <p class="section-body">Intelligent chatbots that handle customer inquiries, book appointments, and close sales 24/7. Powered by Gemini AI, they respond in seconds — in English or Arabic.</p>
+            <p class="section-body">Intelligent chatbots that handle customer inquiries, book appointments, and close sales 24/7. They respond in seconds — in English or Arabic.</p>
             <ul class="service-features">
               <li>24/7 automated responses</li>
               <li>Multilingual support</li>
@@ -163,7 +157,7 @@
     </section>
 
     <!-- Service 4: Web Applications & SaaS -->
-    <section class="service-detail section" style="background:var(--gradient-section);" id="webapps">
+    <section class="service-detail section section-alt" id="webapps">
       <div class="container">
         <div class="service-row service-row-reverse">
           <div class="service-text reveal-right">
@@ -234,26 +228,26 @@
             <button class="btn btn-primary" data-modal="quote">Get a Quote</button>
           </div>
           <div class="service-demo reveal-right">
-            <div class="demo-search" id="demo-seo">
-              <div class="demo-search-bar">
-                <div class="demo-search-icon"></div>
-                <div class="demo-search-text">business website zambia</div>
+            <div class="serp-frame glow-card" id="demo5">
+              <div class="serp-bar">
+                <span class="serp-dot"></span>
+                <div class="serp-search">business website zambia</div>
               </div>
-              <div class="demo-search-results">
-                <div class="demo-result demo-result-1">
-                  <div class="demo-result-url">quantumleafsoftwarezm.com</div>
-                  <div class="demo-result-title">Business Website Design — Quantum Leaf Software</div>
-                  <div class="demo-result-desc">AI-powered websites delivered in days. Professional, fast, and optimized for search engines.</div>
+              <div class="serp-list">
+                <div class="serp-result serp-win">
+                  <div class="serp-url">quantumleafsoftwarezm.com</div>
+                  <div class="serp-title">Business Website Design — Quantum Leaf Software</div>
+                  <div class="serp-desc">AI-powered websites delivered in days. Professional, fast, and optimized for search engines.</div>
                 </div>
-                <div class="demo-result">
-                  <div class="demo-result-url">example-competitor.com</div>
-                  <div class="demo-result-title">Web Design Services</div>
-                  <div class="demo-result-desc">Basic website templates and hosting packages.</div>
+                <div class="serp-result">
+                  <div class="serp-url">example-competitor.com</div>
+                  <div class="serp-title serp-title-generic">Web Design Services</div>
+                  <div class="serp-desc">Basic website templates and hosting packages.</div>
                 </div>
-                <div class="demo-result">
-                  <div class="demo-result-url">another-site.com</div>
-                  <div class="demo-result-title">Website Builder Tool</div>
-                  <div class="demo-result-desc">Build your own website with drag and drop tools.</div>
+                <div class="serp-result">
+                  <div class="serp-url">another-site.com</div>
+                  <div class="serp-title serp-title-generic">Website Builder Tool</div>
+                  <div class="serp-desc">Build your own website with drag and drop tools.</div>
                 </div>
               </div>
             </div>
@@ -263,7 +257,7 @@
     </section>
 
     <!-- Service 6: Business Automation -->
-    <section class="service-detail section" style="background:var(--gradient-section);" id="automation">
+    <section class="service-detail section section-alt" id="automation">
       <div class="container">
         <div class="service-row service-row-reverse">
           <div class="service-text reveal-right">
@@ -279,30 +273,17 @@
             <button class="btn btn-primary" data-modal="quote">Get a Quote</button>
           </div>
           <div class="service-demo reveal-left">
-            <div class="demo-workflow" id="demo-workflow">
-              <div class="demo-wf-node demo-wf-trigger">
-                <div class="demo-wf-icon">⚡</div>
-                <span>New Order</span>
-              </div>
-              <div class="demo-wf-line"></div>
-              <div class="demo-wf-node">
-                <div class="demo-wf-icon">✉</div>
-                <span>Send Email</span>
-              </div>
-              <div class="demo-wf-line"></div>
-              <div class="demo-wf-node">
-                <div class="demo-wf-icon">📋</div>
-                <span>Create Invoice</span>
-              </div>
-              <div class="demo-wf-line"></div>
-              <div class="demo-wf-node">
-                <div class="demo-wf-icon">📊</div>
-                <span>Update CRM</span>
-              </div>
-              <div class="demo-wf-line"></div>
-              <div class="demo-wf-node demo-wf-end">
-                <div class="demo-wf-icon">✓</div>
-                <span>Complete</span>
+            <div class="flow-frame glow-card" id="demo6">
+              <div class="flow-row">
+                <div class="flow-node"><div class="flow-icon">⚡</div><span>New Order</span></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node"><div class="flow-icon">✉</div><span>Send Email</span></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node"><div class="flow-icon">📋</div><span>Create Invoice</span></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node"><div class="flow-icon">📊</div><span>Update CRM</span></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node"><div class="flow-icon">✓</div><span>Complete</span></div>
               </div>
             </div>
           </div>
@@ -331,7 +312,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/images/logo.png" alt="Quantum Leaf Software">
+          <div class="wordmark"><svg viewBox="0 0 200 240"><path fill="none" stroke="var(--accent)" stroke-width="6" d="M100,20 C150,40 180,100 150,160 C130,200 100,220 100,220 C100,220 70,200 50,160 C20,100 50,40 100,20 Z"/></svg>Quantum Leaf</div>
           <p>AI-powered software agency building digital systems that generate results for businesses across Africa and the Gulf.</p>
           <div class="footer-social">
             <a href="https://wa.me/260978778123" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
@@ -353,7 +334,6 @@
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
@@ -420,7 +400,10 @@
     </div>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/global.js"></script>
+  <script src="js/gsap-enhance.js"></script>
   <script src="js/services.js"></script>
 </body>
 </html>

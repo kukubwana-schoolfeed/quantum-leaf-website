@@ -3,32 +3,24 @@
    Counter animation, client marquee
    ============================================ */
 
-// --- Counter animation ---
-const statNumbers = document.querySelectorAll('.stat-number[data-target]');
-
+// --- Counter animation (fires ONCE, never re-triggers) ---
 const counterObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const el = entry.target;
-      const target = parseInt(el.dataset.target);
-      const suffix = el.dataset.suffix || '';
-      let current = 0;
-      const duration = 1500;
-      const step = target / (duration / 16);
-
-      const animate = () => {
-        current += step;
-        if (current >= target) {
-          el.textContent = target + suffix;
-          return;
-        }
-        el.textContent = Math.floor(current) + suffix;
-        requestAnimationFrame(animate);
-      };
-      animate();
-      counterObserver.unobserve(el);
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1600;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
     }
+    requestAnimationFrame(tick);
+    counterObserver.unobserve(el);
   });
 }, { threshold: 0.5 });
 
-statNumbers.forEach(el => counterObserver.observe(el));
+document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));

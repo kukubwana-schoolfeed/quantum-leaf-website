@@ -22,13 +22,13 @@
   <!-- Navigation -->
   <nav class="nav">
     <div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
-      <a href="index.html" class="nav-logo">
-        <img src="assets/images/logo.png" alt="Quantum Leaf Software">
+      <a href="index.html" class="nav-logo" id="navLogo">
+        <svg viewBox="0 0 200 240" class="leaf-mark-sm"><path fill="none" stroke="var(--accent)" stroke-width="6" d="M100,20 C150,40 180,100 150,160 C130,200 100,220 100,220 C100,220 70,200 50,160 C20,100 50,40 100,20 Z"/></svg>
+        <canvas id="logoCanvas"></canvas>
       </a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="services.html">Services</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -44,7 +44,6 @@
     <button class="nav-mobile-close btn btn-outline btn-sm" style="position:absolute;top:24px;right:24px;">✕</button>
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
-    <a href="portfolio.html">Portfolio</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <button class="btn btn-primary" data-modal="quote">Get a Free Quote</button>
@@ -66,11 +65,11 @@
       </div>
       <div class="container hero-content">
         <span class="eyebrow reveal">AI-Powered Software Agency</span>
-        <h1 class="hero-headline reveal">We Build Digital Systems<br>That Work While You Sleep.</h1>
+        <h1 class="hero-headline">We Build Digital Systems<br>That Work While You Sleep.</h1>
         <p class="hero-sub reveal">AI-powered websites, intelligent chatbots, and custom software —<br>delivered in days, not months.</p>
         <div class="hero-cta reveal">
           <button class="btn btn-primary btn-lg" data-modal="quote">Get a Free Quote</button>
-          <a href="portfolio.html" class="btn btn-outline btn-lg">View Our Work →</a>
+          <a href="services.html" class="btn btn-outline btn-lg">View Our Work →</a>
         </div>
       </div>
       <div class="hero-scroll-indicator">
@@ -104,7 +103,7 @@
     </section>
 
     <!-- Stats Section -->
-    <section class="stats section">
+    <section class="stats section section-alt">
       <div class="container">
         <div class="stats-grid">
           <div class="stat-item reveal">
@@ -199,7 +198,6 @@
             <span class="eyebrow">Live Demo</span>
             <h2 class="section-title">Try Our AI Right Now</h2>
             <p class="section-body">This is the same intelligent AI we build into your business. Type anything in English or Arabic and see it respond instantly.</p>
-            <p class="chatbot-note">Powered by Gemini AI · Responds in seconds</p>
           </div>
           <div class="chatbot-widget reveal-right">
             <div class="chat-window">
@@ -291,7 +289,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/images/logo.png" alt="Quantum Leaf Software">
+          <div class="wordmark"><svg viewBox="0 0 200 240"><path fill="none" stroke="var(--accent)" stroke-width="6" d="M100,20 C150,40 180,100 150,160 C130,200 100,220 100,220 C100,220 70,200 50,160 C20,100 50,40 100,20 Z"/></svg>Quantum Leaf</div>
           <p>AI-powered software agency building digital systems that generate results for businesses across Africa and the Gulf.</p>
           <div class="footer-social">
             <a href="https://wa.me/260978778123" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
@@ -313,7 +311,6 @@
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
@@ -380,7 +377,10 @@
     </div>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/global.js"></script>
+  <script src="js/gsap-enhance.js"></script>
   <script src="js/home.js"></script>
   <script src="js/chatbot.js"></script>
 </body>
