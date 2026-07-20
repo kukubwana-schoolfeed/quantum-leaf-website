@@ -1,3 +1,69 @@
+# ================================================================
+# ⚠ v2 RETROFIT OVERRIDE — JULY 2026 — READ THIS BLOCK FIRST
+# Supersedes anything below it that conflicts. The original master
+# file follows in full and remains law where not contradicted.
+# ================================================================
+
+## O1. BRAND ACCENT IS NOW BLUE — green is retired
+Replace the accent-related tokens in css/global.css with exactly:
+```css
+--accent:           #4088F5;
+--accent-bright:    #66A3FF;
+--accent-dim:       rgba(64, 136, 245, 0.15);
+--accent-glow:      rgba(64, 136, 245, 0.25);
+--border-accent:    rgba(64, 136, 245, 0.25);
+--status-online:    #4ADE80;   /* chatbot "online" dot ONLY */
+
+--gradient-hero:    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(64,136,245,0.08) 0%, transparent 70%);
+--gradient-glow:    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(64,136,245,0.10) 0%, transparent 70%);
+```
+(--gradient-card and --gradient-section unchanged.) Derivation: hue 216° sampled from the logo's own navy (#121821), lifted for contrast against --bg-base — same family as the logo, brighter shade so the brand colour stays prominent. `#4ADE80` may appear in the codebase in exactly one place: the --status-online token definition. Any other green (hex or rgba 74,222,128) is a bug. Hover/active states may use --accent-bright.
+
+## O2. LOGO & IDENTITY
+- Nav + footer logo is now `<img src="assets/images/logo.webp" alt="Quantum Leaf Software">` (759×160, transparent) rendered ~36–40px tall in the nav. The `logoCanvas` element and all its drawing JS in js/global.js are DELETED.
+- Every page `<head>`: `<link rel="icon" type="image/png" href="assets/images/favicon.png">`
+- Every page: og:image → `assets/images/og-image.png` plus og:image:width 1200 / og:image:height 630.
+
+## O3. ASSET MANIFEST — new files (already in assets/), old counterparts deleted after refs update
+| New file | Replaces |
+|---|---|
+| images/logo.webp | logoCanvas + logo.png + "logo 2.png" |
+| images/favicon.png | — (new) |
+| images/og-image.png | old og:image logo ref |
+| images/founder-photo.webp (900×1125) | broken ref founder-photo.jpg / file "founder photo.png" |
+| images/kusambo.webp (900×900) | kusambo.jpg |
+| images/pacra-certificate.webp (724×1024) | "pacra certificate.jpg" |
+| images/portfolio/thecustomzm.webp (1400×933) | thecustomzm.jpg.jpg |
+| images/portfolio/mila-innovations.webp (1400×933) | mila-innovations.jpg.jpg |
+| images/portfolio/mwakas-cakes.webp (1400×933) | mwakas-cakes.jpg.jpg |
+| images/portfolio/paul-electronics.webp (1400×2100) | paul-electronics.jpg.jpg |
+| videos/hero-video.mp4 (1.9 MB, 1600w) | hero-video.mp4.mp4 (8 MB) |
+| videos/hero-poster.webp | — (new) |
+
+FILENAME LAW: no spaces, no double extensions, ever again.
+
+## O4. PERFORMANCE LAW
+- Hero video tag: `autoplay muted loop playsinline preload="none" poster="assets/videos/hero-poster.webp"`.
+- Geist loads exactly `wght@400;600;800` on every page. Where CSS used 300/500/700/900, substitute the nearest kept weight.
+- All below-fold images `loading="lazy"`. Animate only transform and opacity.
+
+## O5. ANIMATION LAW — the "alive" doctrine
+- Every services-page platform demo is a GSAP timeline gated by ScrollTrigger: plays on entering the viewport, PAUSES fully off-screen, loops with `repeatDelay: 2.5` or more, resets gracefully (fade, never a hard snap). Free-running infinite CSS loops and setInterval demo loops are banned.
+- GSAP + ScrollTrigger CDN scripts load on services.html as well as index.html.
+- Global reduced-motion: a `@media (prefers-reduced-motion: reduce)` block stops marquee / float / pulse / demo keyframes, and a JS guard skips GSAP timelines and sets finished states instead.
+
+## O6. PORTFOLIO IS LIVE
+Real client screenshots now exist in the manifest. Portfolio joins the nav (between Services and About) on all pages, desktop and mobile menus; portfolio.html uses the .webp names.
+
+## O7. SECURITY LAW
+- The git remote URL is `https://github.com/kukubwana-schoolfeed/quantum-leaf-website.git` — plain, no embedded credentials, ever.
+- GEMINI_API_KEY lives only in Vercel environment variables (already correct in api/chat.js). No key, token, or secret ever enters a tracked file.
+
+## O8. FOOTER
+The three placeholder `#` social links are deleted until real profiles exist. The WhatsApp link stays.
+
+# ================== END v2 OVERRIDE — ORIGINAL MASTER FILE FOLLOWS ==================
+
 # QUANTUM LEAF SOFTWARE — MASTER BUILD FILE
 # READ THIS ENTIRE FILE BEFORE WRITING A SINGLE LINE OF CODE.
 # BUILD ORDER IS AT THE BOTTOM. FOLLOW IT EXACTLY.

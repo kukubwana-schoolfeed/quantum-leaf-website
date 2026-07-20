@@ -29,7 +29,7 @@
 }
 .contact-wa-card h3 {
   font-size: var(--text-xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin-bottom: var(--sp-2);
 }
@@ -61,7 +61,7 @@
 }
 .contact-detail-value {
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.5;
 }
@@ -75,7 +75,7 @@
 }
 .contact-form-card h2 {
   font-size: var(--text-2xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin-bottom: var(--sp-2);
 }
