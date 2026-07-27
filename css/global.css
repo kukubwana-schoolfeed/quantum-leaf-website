@@ -605,4 +605,5 @@ ul, ol { list-style: none; }
   .btn-primary::after, .btn-outline::after { animation: none; display: none; }
   .wa-bubble { animation: none; }
   .wa-bubble::after { animation: none; opacity: 0; }
+  .browser-viewport img { transition: opacity 0.3s ease !important; object-position: top center !important; }
 }
