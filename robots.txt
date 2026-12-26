@@ -1,4 +1,5 @@
 ﻿User-agent: *
 Allow: /
 
-Sitemap: https://quantumleafsoftwarezm.com/sitemap.xml
+Sitemap: https://www.quantumleafsoftwarezm.com/sitemap.xml
+
